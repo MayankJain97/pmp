@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets and local config
+.env
+.streamlit/secrets.toml
+
+# Local databases, backups and private material (never commit)
+data/local*.db
+data/*.db
+backups/
+data/private/
+*.pdf
+*.epub
+
+# OS
+.DS_Store
+Thumbs.db
+dist/
