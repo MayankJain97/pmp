@@ -1,0 +1,214 @@
+{
+  "code": "ECO-2026-07",
+  "title": "Project Management Professional (PMP) Examination Content Outline - July 2026",
+  "effective_date": "2026-07-09",
+  "source": {
+    "title": "Project Management Professional (PMP) Examination Content Outline - 2026",
+    "publisher": "Project Management Institute, Inc.",
+    "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf",
+    "publication_date": "2026-06-23 (PDF creation date; document labelled 'July 2026')",
+    "effective_date_source": "PMI 'What's new in the updated PMP exam?' page (https://www.pmi.org/certifications/project-management-pmp/new-exam) states the updated exam launched 9 July 2026. That page returned HTTP 403 to automated fetch on 2026-12-08; date confirmed via search snippets of PMI pages and PMI blog (https://www.pmi.org/blog/pmp-exam-change), not by a full page read.",
+    "date_accessed": "2026-12-08",
+    "sections": "Exam Content Outline (p.5), Domains, Tasks and Enablers (pp.6-12), Exam Information (pp.17-20), Retake policy (p.21)",
+    "version": "July 2026, revised 11 August 2026",
+    "revision_url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/pmp/pmp-examination-content-outline.pdf",
+    "revision_notes": [
+      "Verified 2026-12-08 by comparing the text of both PMI PDFs: domains, weights, all 26 tasks and all enablers are identical in the July 2026 and 'revised 11 August 2026' documents.",
+      "Revision adds: effective December 1, 2026, live instructor-led training is only accepted from PMI ATPs, China REPs, GAC-accredited programs, or accredited higher-education institutions (eligibility rule, not exam content).",
+      "Revision removes the statement of where the two 10-minute breaks fall (after the case-study section / midway); it now only says there are two 10-minute breaks and no return to earlier sections after a break.",
+      "The older 2021 ECO (People 42% / Process 50% / Business Environment 8%) is no longer served at PMI's old URL; that URL now serves the 2026 revision."
+    ]
+  },
+  "exam_format": {
+    "total_questions": 180,
+    "scored_questions": 170,
+    "pretest_questions": 10,
+    "minutes": 240,
+    "breaks": "Two 10-minute breaks. Once you review your responses and start a break you cannot return to the previous section. (The July 2026 text placed the first break after the case-study section and the second about midway; the 11 Aug 2026 revision dropped that detail.)",
+    "approach_mix": "About 40% predictive; the remaining 60% split between adaptive/agile and hybrid. Approaches appear across all domains.",
+    "item_types": [
+      "Case or scenario (new) - series of questions on one detailed scenario, may include charts",
+      "Graphic-based (new) - interpret a chart, graph, diagram or image",
+      "Multiple choice, single response",
+      "Multiple response",
+      "Enhanced matching (CBT only)",
+      "Matching (CBT only)",
+      "Point and click / hotspot (CBT only)",
+      "Pull-down list (CBT only)"
+    ],
+    "retake_policy": "Up to three attempts within the 1-year eligibility period.",
+    "page_ref": "ECO pp.17-21"
+  },
+  "domains": [
+    {"code": "D1", "name": "People", "weight": 33, "tasks": [
+      {"number": 1, "title": "Develop a common vision", "enablers": [
+        "Help ensure a shared vision with key stakeholders.",
+        "Promote the shared vision.",
+        "Keep the vision current.",
+        "Break down situations to identify the root cause of a misunderstanding of the vision."]},
+      {"number": 2, "title": "Manage conflicts", "enablers": [
+        "Identify conflict sources.",
+        "Analyze the context for the conflict.",
+        "Implement an agreed-on resolution strategy.",
+        "Communicate conflict management principles with the team and external stakeholders.",
+        "Establish an environment that fosters adherence to common ground rules.",
+        "Manage and rectify ground rule violations."]},
+      {"number": 3, "title": "Lead the project team", "enablers": [
+        "Establish expectations at the team level.",
+        "Empower the team.",
+        "Solve problems.",
+        "Represent the voice of the team.",
+        "Support the team's varied experiences, skills, and perspectives.",
+        "Determine an appropriate leadership style.",
+        "Establish clear roles and responsibilities within the team."]},
+      {"number": 4, "title": "Engage stakeholders", "enablers": [
+        "Identify stakeholders.",
+        "Analyze stakeholders.",
+        "Analyze and tailor communication to stakeholder needs.",
+        "Execute the stakeholder engagement plan.",
+        "Optimize alignment among stakeholder needs, expectations, and project objectives.",
+        "Build trust and influence stakeholders to accomplish project objectives."]},
+      {"number": 5, "title": "Align stakeholder expectations", "enablers": [
+        "Categorize stakeholders.",
+        "Identify stakeholder expectations.",
+        "Facilitate discussions to align expectations.",
+        "Organize and act on mentoring opportunities."]},
+      {"number": 6, "title": "Manage stakeholder expectations", "enablers": [
+        "Identify internal and external customer expectations.",
+        "Align and maintain outcomes to internal and external customer expectations.",
+        "Monitor internal and external customer satisfaction/expectations and respond as needed."]},
+      {"number": 7, "title": "Help ensure knowledge transfer", "enablers": [
+        "Identify knowledge critical to the project.",
+        "Gather knowledge.",
+        "Foster an environment for knowledge transfer."]},
+      {"number": 8, "title": "Plan and manage communication", "enablers": [
+        "Define a communication strategy.",
+        "Promote transparency and collaboration.",
+        "Establish a feedback loop.",
+        "Understand reporting requirements.",
+        "Create reports aligned with sponsors and stakeholder expectations.",
+        "Support reporting and governance processes."]}
+    ]},
+    {"code": "D2", "name": "Process", "weight": 41, "tasks": [
+      {"number": 1, "title": "Develop an integrated project management plan and plan delivery", "enablers": [
+        "Assess project needs, complexity, and magnitude.",
+        "Recommend a project management development approach (i.e., predictive, adaptive/agile, or hybrid management).",
+        "Determine critical information requirements (e.g., sustainability).",
+        "Recommend a project execution strategy.",
+        "Create an integrated project management plan.",
+        "Estimate work effort and resource requirements.",
+        "Assess consolidated project plans for dependencies, gaps, and continued business value.",
+        "Maintain the integrated project management plan.",
+        "Collect and analyze data to make informed project decisions."]},
+      {"number": 2, "title": "Develop and manage project scope", "enablers": [
+        "Define scope.",
+        "Obtain stakeholder agreement on project scope.",
+        "Break down scope."]},
+      {"number": 3, "title": "Help ensure value-based delivery", "enablers": [
+        "Identify value components with key stakeholders.",
+        "Prioritize work based on value and stakeholder feedback.",
+        "Assess opportunities to deliver value incrementally.",
+        "Examine the business value throughout the project.",
+        "Verify a measurement system is in place to track benefits.",
+        "Evaluate delivery options to demonstrate value."]},
+      {"number": 4, "title": "Plan and manage resources", "enablers": [
+        "Define and plan resources based on requirements.",
+        "Manage and optimize resource needs and availability."]},
+      {"number": 5, "title": "Plan and manage procurement", "enablers": [
+        "Plan procurement.",
+        "Execute a procurement management plan.",
+        "Select preferred contract types.",
+        "Evaluate vendor performance.",
+        "Verify objectives of the procurement agreement are met.",
+        "Participate in agreement negotiations.",
+        "Determine a negotiation strategy.",
+        "Manage suppliers and contracts.",
+        "Plan and manage the procurement strategy.",
+        "Develop a delivery solution."]},
+      {"number": 6, "title": "Plan and manage finance", "enablers": [
+        "Analyze project financial needs.",
+        "Quantify risk and contingency financial allocations.",
+        "Plan spend tracking throughout the project life cycle.",
+        "Plan financial reporting.",
+        "Anticipate future finance challenges.",
+        "Monitor financial variations and work with the governance process.",
+        "Manage financial reserves."]},
+      {"number": 7, "title": "Plan and optimize quality of products/deliverables", "enablers": [
+        "Gather quality requirements for project deliverables.",
+        "Plan quality processes and tools.",
+        "Execute a quality management plan.",
+        "Help ensure regulatory compliance.",
+        "Manage cost of quality (CoQ) and sustainability.",
+        "Conduct ongoing quality reviews.",
+        "Implement continuous improvement."]},
+      {"number": 8, "title": "Plan and manage schedule", "enablers": [
+        "Prepare a schedule based on the selected development approach.",
+        "Coordinate with other projects and operations.",
+        "Estimate project tasks (milestones, dependencies, story points).",
+        "Utilize benchmarks and historical data.",
+        "Create a project schedule.",
+        "Baseline a project schedule.",
+        "Execute a schedule management plan.",
+        "Analyze schedule variation."]},
+      {"number": 9, "title": "Evaluate project status", "enablers": [
+        "Develop project metrics, analysis, and reconciliation.",
+        "Identify and tailor needed artifacts.",
+        "Help ensure artifacts are created, reviewed, updated, and documented.",
+        "Help ensure accessibility of artifacts.",
+        "Assess current progress.",
+        "Measure, analyze, and update project metrics.",
+        "Communicate project status.",
+        "Continually assess the effectiveness of artifact management."]},
+      {"number": 10, "title": "Manage project closure", "enablers": [
+        "Obtain project stakeholder approval of project completion.",
+        "Determine criteria to successfully close the project or phase.",
+        "Validate readiness for transition (e.g., to operations team or next phase).",
+        "Conclude activities to close the project or phase (e.g., final lessons learned, retrospectives, procurement, financials, resources)."]}
+    ]},
+    {"code": "D3", "name": "Business Environment", "weight": 26, "tasks": [
+      {"number": 1, "title": "Define and establish project governance", "enablers": [
+        "Describe and establish the structure, rules, procedures, reporting, ethics, and policies through the use of organizational process assets (OPAs).",
+        "Define success metrics.",
+        "Outline governance escalation paths and thresholds."]},
+      {"number": 2, "title": "Plan and manage project compliance", "enablers": [
+        "Confirm project compliance requirements (e.g., security, health and safety, sustainability, regulatory compliance).",
+        "Classify compliance categories.",
+        "Determine potential threats to compliance.",
+        "Use methods to support compliance.",
+        "Analyze the consequences of noncompliance.",
+        "Determine the necessary approach and action(s) to address compliance needs.",
+        "Measure the extent to which the project is in compliance."]},
+      {"number": 3, "title": "Manage and control changes", "enablers": [
+        "Execute the change control process.",
+        "Communicate the status of proposed changes.",
+        "Implement approved changes to the project.",
+        "Update project documentation to reflect changes."]},
+      {"number": 4, "title": "Remove impediments and manage issues", "enablers": [
+        "Evaluate the impact of impediments.",
+        "Prioritize and highlight impediments.",
+        "Determine and apply an intervention strategy to remove/minimize impediments.",
+        "Reassess continually to help ensure impediments, obstacles, and blockers for the team are being addressed.",
+        "Recognize when a risk becomes an issue.",
+        "Collaborate with relevant stakeholders on an approach to resolve the issues."]},
+      {"number": 5, "title": "Plan and manage risk", "enablers": [
+        "Identify risks.",
+        "Analyze risks.",
+        "Monitor and control risks.",
+        "Develop a risk management plan.",
+        "Maintain a risk register (e.g., poor IT security).",
+        "Execute a risk management plan (e.g., risk response for security and managing sustainability risks).",
+        "Communicate the status of a risk impact on the project."]},
+      {"number": 6, "title": "Continuous improvement", "enablers": [
+        "Utilize lessons learned.",
+        "Help ensure continuous improvement processes are updated.",
+        "Update organizational process assets (OPAs)."]},
+      {"number": 7, "title": "Support organizational change", "enablers": [
+        "Assess organizational culture.",
+        "Evaluate the impact of organizational change on the project and determine required actions."]},
+      {"number": 8, "title": "Evaluate external business environment changes", "enablers": [
+        "Survey changes to the external business environment (e.g., regulations, technology, geopolitical, market).",
+        "Assess and prioritize the impact on project scope/backlog based on changes in the external business environment.",
+        "Continually review the external business environment for impacts on project scope/backlog."]}
+    ]}
+  ]
+}

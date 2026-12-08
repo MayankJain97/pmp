@@ -5,12 +5,37 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-if str(ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src"))
+
+
+def _find_package_dir() -> Path | None:
+    """Locate the folder that contains the `pmp` package. Normally ROOT/src, but tolerate common
+    upload layouts (package at the repo root, or the whole ZIP folder uploaded as a subfolder)."""
+    for cand in (ROOT / "src", ROOT, ROOT / "pmp-mastery" / "src"):
+        if (cand / "pmp" / "__init__.py").is_file() and (cand / "pmp" / "config.py").is_file():
+            return cand
+    return None
+
+
+_PKG_DIR = _find_package_dir()
+if _PKG_DIR is not None and str(_PKG_DIR) not in sys.path:
+    sys.path.insert(0, str(_PKG_DIR))
 
 import logging  # noqa: E402
 
 import streamlit as st  # noqa: E402
+
+if _PKG_DIR is None:  # explain a broken upload instead of a bare ModuleNotFoundError
+    expected = ["src/pmp/__init__.py", "src/pmp/config.py", "src/pmp/db.py", "src/pmp/models.py",
+                "src/pmp/services/__init__.py", "src/pmp/ui/__init__.py", "views/01_dashboard.py",
+                "data/syllabus/eco_2026_07.json", "requirements.txt"]
+    missing = [p for p in expected if not (ROOT / p).exists()]
+    present = sorted(p.name + ("/" if p.is_dir() else "") for p in ROOT.iterdir() if not p.name.startswith(".git"))
+    st.error("The app's code package (`src/pmp`) was not found in this deployment, so the app cannot start. "
+             "Usually some folders did not upload to GitHub. Upload the missing files from the ZIP, keeping "
+             "the same folder structure.")
+    st.markdown("**Missing:**\n" + "\n".join(f"- `{p}`" for p in missing))
+    st.markdown("**Found at the repository root:** " + ", ".join(f"`{p}`" for p in present))
+    st.stop()
 
 from pmp.config import get_settings  # noqa: E402
 from pmp.db import init_db  # noqa: E402

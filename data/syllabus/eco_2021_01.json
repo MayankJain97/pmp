@@ -1,0 +1,58 @@
+{
+  "code": "ECO-2021-01",
+  "title": "PMP Examination Content Outline - January 2021 (archived, superseded 9 July 2026)",
+  "effective_date": "2021-01-02",
+  "status": "archived",
+  "source": {
+    "title": "PMP Examination Content Outline (June 2019, used for exams from 2 Jan 2021)",
+    "publisher": "Project Management Institute, Inc.",
+    "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/pmp/pmp-examination-content-outline.pdf",
+    "date_accessed": "2026-12-08",
+    "verification": "NOT RE-VERIFIED. PMI's URL now serves the 2026 revision. Domain weights and task titles below are recalled for comparison only; enablers are not included. Treat as historical reference, not study content.",
+    "version": "June 2019 / Jan 2021"
+  },
+  "exam_format": {"total_questions": 180, "minutes": 230, "note": "Historical; not re-verified"},
+  "domains": [
+    {"code": "D1", "name": "People", "weight": 42, "tasks": [
+      {"number": 1, "title": "Manage conflict", "enablers": []},
+      {"number": 2, "title": "Lead a team", "enablers": []},
+      {"number": 3, "title": "Support team performance", "enablers": []},
+      {"number": 4, "title": "Empower team members and stakeholders", "enablers": []},
+      {"number": 5, "title": "Ensure team members/stakeholders are adequately trained", "enablers": []},
+      {"number": 6, "title": "Build a team", "enablers": []},
+      {"number": 7, "title": "Address and remove impediments, obstacles, and blockers for the team", "enablers": []},
+      {"number": 8, "title": "Negotiate project agreements", "enablers": []},
+      {"number": 9, "title": "Collaborate with stakeholders", "enablers": []},
+      {"number": 10, "title": "Build shared understanding", "enablers": []},
+      {"number": 11, "title": "Engage and support virtual teams", "enablers": []},
+      {"number": 12, "title": "Define team ground rules", "enablers": []},
+      {"number": 13, "title": "Mentor relevant stakeholders", "enablers": []},
+      {"number": 14, "title": "Promote team performance through the application of emotional intelligence", "enablers": []}
+    ]},
+    {"code": "D2", "name": "Process", "weight": 50, "tasks": [
+      {"number": 1, "title": "Execute project with the urgency required to deliver business value", "enablers": []},
+      {"number": 2, "title": "Manage communications", "enablers": []},
+      {"number": 3, "title": "Assess and manage risks", "enablers": []},
+      {"number": 4, "title": "Engage stakeholders", "enablers": []},
+      {"number": 5, "title": "Plan and manage budget and resources", "enablers": []},
+      {"number": 6, "title": "Plan and manage schedule", "enablers": []},
+      {"number": 7, "title": "Plan and manage quality of products/deliverables", "enablers": []},
+      {"number": 8, "title": "Plan and manage scope", "enablers": []},
+      {"number": 9, "title": "Integrate project planning activities", "enablers": []},
+      {"number": 10, "title": "Manage project changes", "enablers": []},
+      {"number": 11, "title": "Plan and manage procurement", "enablers": []},
+      {"number": 12, "title": "Manage project artifacts", "enablers": []},
+      {"number": 13, "title": "Determine appropriate project methodology/methods and practices", "enablers": []},
+      {"number": 14, "title": "Establish project governance structure", "enablers": []},
+      {"number": 15, "title": "Manage project issues", "enablers": []},
+      {"number": 16, "title": "Ensure knowledge transfer for project continuity", "enablers": []},
+      {"number": 17, "title": "Plan and manage project/phase closure or transitions", "enablers": []}
+    ]},
+    {"code": "D3", "name": "Business Environment", "weight": 8, "tasks": [
+      {"number": 1, "title": "Plan and manage project compliance", "enablers": []},
+      {"number": 2, "title": "Evaluate and deliver project benefits and value", "enablers": []},
+      {"number": 3, "title": "Evaluate and address external business environment changes for impact on scope", "enablers": []},
+      {"number": 4, "title": "Support organizational change", "enablers": []}
+    ]}
+  ]
+}

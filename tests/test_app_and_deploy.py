@@ -1,0 +1,123 @@
+"""Application startup (Streamlit AppTest) and deployment configuration checks."""
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGES = sorted((ROOT / "views").glob("*.py"))
+
+
+def test_required_repository_files_exist():
+    for rel in ["app.py", "requirements.txt", "README.md", ".gitignore", ".env.example", ".streamlit/config.toml",
+                ".streamlit/secrets.toml.example", "DEPLOYMENT.md", "alembic.ini", "migrations/env.py"]:
+        assert (ROOT / rel).exists(), rel
+    assert len(PAGES) == 16
+
+
+def test_gitignore_protects_secrets_books_and_databases():
+    gi = (ROOT / ".gitignore").read_text()
+    for pat in [".env", ".streamlit/secrets.toml", "data/private/", "*.pdf", "*.db", "backups/"]:
+        assert pat in gi
+
+
+def test_no_hardcoded_credentials_in_source():
+    bad = re.compile(r"(password|secret|api_key)\s*=\s*['\"][^'\"\s]{6,}['\"]", re.I)
+    for f in list((ROOT / "src").rglob("*.py")) + PAGES + [ROOT / "app.py"]:
+        for line in f.read_text(encoding="utf-8").splitlines():
+            assert not bad.search(line), f"{f.name}: {line.strip()}"
+
+
+def test_requirements_cover_stack():
+    req = (ROOT / "requirements.txt").read_text().lower()
+    for pkg in ["streamlit", "sqlalchemy", "alembic", "pydantic", "pandas", "plotly", "argon2-cffi", "psycopg", "pytest"]:
+        assert pkg in req
+
+
+def test_postgres_url_normalisation(monkeypatch):
+    from pmp.config import get_settings
+
+    monkeypatch.setenv("DATABASE_URL", "postgres://u:p@h:5432/db")
+    assert get_settings().database_url.startswith("postgresql+psycopg://")
+
+
+def _app(db_url):
+    from streamlit.testing.v1 import AppTest
+
+    return AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
+
+
+def test_app_starts_and_shows_bootstrap_when_empty(db):
+    at = _app(db).run()
+    assert not at.exception
+    assert any("Create the first Super Admin" in s.value for s in at.subheader)
+
+
+def test_app_login_screen_and_invalid_login(users):
+    at = _app(users).run()
+    assert not at.exception
+    at.text_input[0].input("stud1")
+    at.text_input[1].input("wrong-password-1")
+    at.button[0].click().run()
+    assert any("Invalid username or password" in e.value for e in at.error)
+
+
+@pytest.mark.parametrize("page", [p.name for p in PAGES])
+def test_every_page_renders_for_super_admin(users, page):
+    from pmp.services import auth
+
+    _, tok = auth.login("root", users["pw"])
+    at = _app(users)
+    at.session_state["token"] = tok
+    at.run()
+    at.switch_page(f"views/{page}").run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+@pytest.mark.parametrize("page", ["01_dashboard.py", "07_question_bank.py", "08_mock_exams.py", "15_profile.py"])
+def test_student_pages_render(users, page):
+    from pmp.services import auth
+
+    _, tok = auth.login("stud1", users["pw"])
+    at = _app(users)
+    at.session_state["token"] = tok
+    at.run()
+    at.switch_page(f"views/{page}").run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+def test_app_explains_missing_package_instead_of_crashing(tmp_path):
+    """A deployment where src/ did not upload must show which files are missing, not a ModuleNotFoundError."""
+    import shutil
+
+    from streamlit.testing.v1 import AppTest
+
+    repo = tmp_path / "pmp"  # same folder name Streamlit Cloud used for the repo
+    repo.mkdir()
+    shutil.copy(ROOT / "app.py", repo / "app.py")
+    shutil.copy(ROOT / "requirements.txt", repo / "requirements.txt")
+    at = AppTest.from_file(str(repo / "app.py"), default_timeout=30).run()
+    assert not at.exception
+    assert any("was not found in this deployment" in e.value for e in at.error)
+    assert any("src/pmp/config.py" in m.value for m in at.markdown)
+
+
+def test_student_blocked_from_admin_page(users):
+    from streamlit.testing.v1 import AppTest
+
+    from pmp.services import auth
+
+    _, tok = auth.login("stud1", users["pw"])
+    # Layer 1: the admin page is not even registered in a student's navigation
+    at = _app(users)
+    at.session_state["token"] = tok
+    at.run()
+    with pytest.raises(ValueError, match="Could not find a navigation page"):
+        at.switch_page("views/16_admin.py")
+    # Layer 2: if the page script is run directly, its own server-side guard refuses the student
+    direct = AppTest.from_file(str(ROOT / "views" / "16_admin.py"), default_timeout=60)
+    direct.session_state["token"] = tok
+    direct.run()
+    assert not direct.exception
+    assert any("do not have access" in e.value for e in direct.error)
+    assert not direct.dataframe  # no admin data rendered
