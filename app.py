@@ -67,7 +67,7 @@ try:
     _bootstrap(get_settings().database_url)
 except Exception as e:  # surface config problems clearly
     log.exception("Startup failed")
-    st.error(f"Could not connect to the database. {explain_db_error(e, get_settings().database_url)}")
+    st.error(f"The database is not ready. {explain_db_error(e, get_settings().database_url)}")
     st.caption(f"Error type: {type(e).__name__}. Full details are in the server log (Manage app).")
     st.stop()
 

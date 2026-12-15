@@ -135,7 +135,7 @@ def process_book(actor, book_id: int, path: Path, start: int = 1, end: int | Non
             rec = pages[n]
             try:
                 page = reader.pages[n - 1]
-                text = page.extract_text() or ""
+                text = (page.extract_text() or "").replace("\x00", "")  # Postgres rejects NUL
                 has_images = False
                 try:
                     has_images = len(page.images) > 0

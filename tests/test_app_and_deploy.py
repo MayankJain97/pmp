@@ -174,3 +174,51 @@ def test_corrected_database_url_is_used_without_restart(tmp_path, monkeypatch):
     assert (tmp_path / "good.db").exists()
     dbm._engine.dispose()
     st.cache_resource.clear()
+
+
+def test_seeded_content_fits_column_limits(users):
+    """Postgres rejects over-long text; SQLite silently accepts it, so check the limits explicitly."""
+    from sqlalchemy import String, func, select
+
+    from pmp import db as dbm
+    from pmp.services.auth import AuthError, login
+
+    with pytest.raises(AuthError):
+        login("x" * 500, "wrong")
+    too_long = []
+    with dbm.get_engine().connect() as c:
+        for t in dbm.Base.metadata.sorted_tables:
+            for col in t.columns:
+                if isinstance(col.type, String) and col.type.length:
+                    longest = c.execute(select(func.max(func.length(col)))).scalar() or 0
+                    if longest > col.type.length:
+                        too_long.append(f"{t.name}.{col.name}: {longest} > {col.type.length}")
+    assert not too_long
+
+
+def test_existing_short_columns_are_widened_but_never_shortened():
+    from sqlalchemy import String
+
+    from pmp import db as dbm
+    from pmp import models  # noqa: F401
+
+    class FakeInspector:
+        def get_columns(self, table):
+            if table == "sources":
+                return [{"name": "reliability", "type": String(30)}, {"name": "import_status", "type": String(40)},
+                        {"name": "name", "type": String(999)}]
+            return []
+
+    assert dbm.widen_statements(FakeInspector()) == [
+        'ALTER TABLE "sources" ALTER COLUMN "reliability" TYPE VARCHAR(200)',
+        'ALTER TABLE "sources" ALTER COLUMN "import_status" TYPE VARCHAR(200)',
+    ]
+
+
+def test_table_errors_are_not_blamed_on_the_url():
+    from sqlalchemy.exc import DataError
+
+    from pmp.db import explain_db_error
+
+    msg = explain_db_error(DataError("INSERT", {}, Exception("value too long")), "postgresql+psycopg://u:p@h/d")
+    assert "DATABASE_URL is working" in msg

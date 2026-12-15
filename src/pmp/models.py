@@ -199,8 +199,8 @@ class Source(Base):
     licence: Mapped[str] = mapped_column(String(200), default="")
     date_checked: Mapped[date | None] = mapped_column(Date, nullable=True)
     coverage: Mapped[str] = mapped_column(Text, default="")
-    reliability: Mapped[str] = mapped_column(String(30), default="")
-    import_status: Mapped[str] = mapped_column(String(40), default="not imported")
+    reliability: Mapped[str] = mapped_column(String(200), default="")
+    import_status: Mapped[str] = mapped_column(String(200), default="not imported")
     notes: Mapped[str] = mapped_column(Text, default="")
 
 

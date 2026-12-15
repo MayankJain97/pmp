@@ -131,18 +131,18 @@ def _login_tx(s, cfg, now, username: str, password: str):
         )
     ) or 0
     if recent_fail >= cfg.max_failed_logins:
-        s.add(LoginAttempt(username=username or "", success=False))
+        s.add(LoginAttempt(username=(username or "")[:60], success=False))
         return AuthError(f"Too many failed attempts. Try again in {cfg.lockout_minutes} minutes.")
     u = s.scalar(select(User).where(func.lower(User.username) == (username or "").lower()))
     ok = bool(u) and verify_password(u.password_hash, password or "")
     if not ok:
-        s.add(LoginAttempt(username=username or "", success=False))
+        s.add(LoginAttempt(username=(username or "")[:60], success=False))
         if u:
             u.failed_logins += 1
             audit(s, None, "auth.failed_login", f"user:{u.id}")
         return AuthError("Invalid username or password.")
     if not u.is_active:
-        s.add(LoginAttempt(username=username, success=False))
+        s.add(LoginAttempt(username=username[:60], success=False))
         return AuthError("This account is disabled. Contact an administrator.")
     if needs_rehash(u.password_hash):
         u.password_hash = hash_password(password)

@@ -5,7 +5,7 @@ import re
 from contextlib import contextmanager
 from typing import Iterator
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -74,11 +74,33 @@ def session_scope() -> Iterator[Session]:
 def init_db() -> None:
     from . import models  # noqa: F401  register tables
 
-    Base.metadata.create_all(get_engine())
+    engine = get_engine()
+    Base.metadata.create_all(engine)
+    if engine.dialect.name == "postgresql":
+        with engine.begin() as c:
+            for stmt in widen_statements(inspect(c)):
+                c.execute(text(stmt))
+
+
+def widen_statements(insp) -> list[str]:
+    """SQL that lengthens existing text columns to match the models. create_all never alters existing
+    tables. Columns are only ever made longer, so no stored data can be lost."""
+    out = []
+    for table in Base.metadata.sorted_tables:
+        for col in insp.get_columns(table.name):
+            have = getattr(col["type"], "length", None)
+            model_col = table.columns.get(col["name"])
+            want = getattr(model_col.type, "length", None) if model_col is not None else None
+            if have and want and have < want:
+                out.append(f'ALTER TABLE "{table.name}" ALTER COLUMN "{col["name"]}" TYPE VARCHAR({want})')
+    return out
 
 
 def explain_db_error(exc: Exception, url: str) -> str:
     """Say what to fix, in plain words. Shown publicly, so it never includes the URL, host, user or password."""
+    if type(exc).__name__ in ("DataError", "IntegrityError", "ProgrammingError"):
+        return ("The app reached the database but could not prepare its tables. DATABASE_URL is working; "
+                "this is a problem in the app itself.")
     msg = str(getattr(exc, "orig", None) or exc).lower()
     if re.search(r"//user:password@|@host[:/]|\[your-password\]|your-password", url, re.I):
         return ("DATABASE_URL still contains example text such as USER, PASSWORD, HOST or [YOUR-PASSWORD]. "
