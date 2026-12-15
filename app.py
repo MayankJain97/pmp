@@ -38,7 +38,7 @@ if _PKG_DIR is None:  # explain a broken upload instead of a bare ModuleNotFound
     st.stop()
 
 from pmp.config import get_settings  # noqa: E402
-from pmp.db import init_db  # noqa: E402
+from pmp.db import explain_db_error, init_db  # noqa: E402
 from pmp.rbac import ROLES, has_perm  # noqa: E402
 from pmp.services import auth  # noqa: E402
 from pmp.services.content import seed_all  # noqa: E402
@@ -65,7 +65,8 @@ try:
     _bootstrap()
 except Exception as e:  # surface config problems clearly
     log.exception("Startup failed")
-    st.error(f"Could not initialise the database. Check DATABASE_URL. ({type(e).__name__})")
+    st.error(f"Could not connect to the database. {explain_db_error(e, get_settings().database_url)}")
+    st.caption(f"Error type: {type(e).__name__}. Full details are in the server log (Manage app).")
     st.stop()
 
 

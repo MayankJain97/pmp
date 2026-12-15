@@ -60,10 +60,18 @@ class Settings:
         return self.database_url.startswith("sqlite")
 
 
+def clean_db_url(raw: str) -> str:
+    """Tolerate common copy-paste extras: spaces, quotes, and the `psql '...'` wrapper some hosts show."""
+    url = raw.strip()
+    if url.lower().startswith("psql "):
+        url = url[5:].strip()
+    return url.strip("'\"").strip()
+
+
 def get_settings() -> Settings:
     _load_dotenv()
     default_db = f"sqlite:///{(DATA_DIR / 'local.db').as_posix()}"
-    url = _secret("DATABASE_URL", default_db)
+    url = clean_db_url(_secret("DATABASE_URL", default_db)) or default_db
     if url.startswith("sqlite:///data/"):
         url = f"sqlite:///{(ROOT / url[len('sqlite:///'):]).as_posix()}"
     if url.startswith("postgres://"):

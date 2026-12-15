@@ -121,3 +121,31 @@ def test_student_blocked_from_admin_page(users):
     assert not direct.exception
     assert any("do not have access" in e.value for e in direct.error)
     assert not direct.dataframe  # no admin data rendered
+
+
+@pytest.mark.parametrize("raw", ["  postgresql://u:p@h/db ", "'postgresql://u:p@h/db'", "psql 'postgresql://u:p@h/db'"])
+def test_database_url_tolerates_copy_paste_extras(monkeypatch, raw):
+    from pmp.config import get_settings
+
+    monkeypatch.setenv("DATABASE_URL", raw)
+    assert get_settings().database_url == "postgresql+psycopg://u:p@h/db"
+
+
+@pytest.mark.parametrize("url,expected", [
+    ("postgresql+psycopg://USER:PASSWORD@HOST:5432/DB?sslmode=require", "example text"),
+    ("postgresql+psycopg://bob:s3cretpw@no-such-host.invalid:5432/db", "was not found"),
+    ("postgresql+psycopg://bob:s3cretpw@127.0.0.1:1/db", "did not answer"),
+])
+def test_database_errors_are_explained_without_leaking_credentials(url, expected):
+    """Real failed connection attempts, not mocked messages."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.exc import OperationalError
+
+    from pmp.db import explain_db_error
+
+    with pytest.raises(OperationalError) as err:
+        create_engine(url, connect_args={"connect_timeout": 5}).connect()
+    text = explain_db_error(err.value, url)
+    assert expected in text
+    for private in ("bob", "s3cretpw", "no-such-host", "127.0.0.1"):
+        assert private not in text
