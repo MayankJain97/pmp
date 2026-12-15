@@ -149,3 +149,28 @@ def test_database_errors_are_explained_without_leaking_credentials(url, expected
     assert expected in text
     for private in ("bob", "s3cretpw", "no-such-host", "127.0.0.1"):
         assert private not in text
+
+
+def test_corrected_database_url_is_used_without_restart(tmp_path, monkeypatch):
+    """Regression: the app kept the first, broken connection after DATABASE_URL was corrected."""
+    import streamlit as st
+
+    from pmp import db as dbm
+
+    st.cache_resource.clear()
+    monkeypatch.setenv("ADMIN_BOOTSTRAP_TOKEN", "test-bootstrap-token")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://USER:PASSWORD@HOST/DBNAME")
+    # Start as a fresh server process does: no connection made yet
+    if dbm._engine is not None:
+        dbm._engine.dispose()
+    monkeypatch.setattr(dbm, "_engine", None)
+    at = _app(None).run()
+    assert "example text" in at.error[0].value
+
+    good = f"sqlite:///{(tmp_path / 'good.db').as_posix()}"
+    monkeypatch.setenv("DATABASE_URL", good)
+    at = _app(None).run()
+    assert not at.exception and not at.error
+    assert (tmp_path / "good.db").exists()
+    dbm._engine.dispose()
+    st.cache_resource.clear()

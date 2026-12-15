@@ -47,8 +47,10 @@ def get_engine(url: str | None = None) -> Engine:
 
 
 def reset_engine(url: str) -> Engine:
-    """Point the app at a different database (used by tests)."""
+    """Drop the current connection and point the app at this database."""
     global _engine
+    if _engine is not None:
+        _engine.dispose()
     _engine = None
     return get_engine(url)
 

@@ -38,7 +38,7 @@ if _PKG_DIR is None:  # explain a broken upload instead of a bare ModuleNotFound
     st.stop()
 
 from pmp.config import get_settings  # noqa: E402
-from pmp.db import explain_db_error, init_db  # noqa: E402
+from pmp.db import explain_db_error, init_db, reset_engine  # noqa: E402
 from pmp.rbac import ROLES, has_perm  # noqa: E402
 from pmp.services import auth  # noqa: E402
 from pmp.services.content import seed_all  # noqa: E402
@@ -53,8 +53,10 @@ st.set_page_config(page_title="PMP Mastery", page_icon=":material/school:", layo
 apply_theme()
 
 
-@st.cache_resource(show_spinner="Preparing the database...")
-def _bootstrap() -> dict:
+@st.cache_resource(show_spinner="Preparing the database...", max_entries=1)
+def _bootstrap(db_url: str) -> dict:
+    # Keyed on the URL, so saving a corrected DATABASE_URL takes effect without a reboot
+    reset_engine(db_url)
     init_db()
     counts = seed_all()
     log.info("Database ready; seeded %s", counts)
@@ -62,7 +64,7 @@ def _bootstrap() -> dict:
 
 
 try:
-    _bootstrap()
+    _bootstrap(get_settings().database_url)
 except Exception as e:  # surface config problems clearly
     log.exception("Startup failed")
     st.error(f"Could not connect to the database. {explain_db_error(e, get_settings().database_url)}")
